@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7c3aed"/>
+      <stop offset="100%" style="stop-color:#4c1d95"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a78bfa"/>
+      <stop offset="100%" style="stop-color:#7c3aed"/>
+    </linearGradient>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="200" height="200" rx="42" ry="42" fill="url(#bgGrad)"/>
+  <rect x="0" y="0" width="200" height="200" rx="42" ry="42"
+    fill="none" stroke="rgba(167,139,250,0.35)" stroke-width="2"/>
+  <ellipse cx="100" cy="25" rx="75" ry="18" fill="rgba(255,255,255,0.06)"/>
+
+  <!-- WALLET left side -->
+  <rect x="18" y="72" width="82" height="58" rx="9" ry="9"
+    fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+  <rect x="26" y="60" width="54" height="18" rx="6" ry="6"
+    fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"/>
+  <rect x="70" y="88" width="24" height="28" rx="6" ry="6"
+    fill="url(#accentGrad)" filter="url(#softglow)"/>
+  <circle cx="82" cy="102" r="6" fill="rgba(255,255,255,0.2)"/>
+  <circle cx="82" cy="102" r="3" fill="rgba(255,255,255,0.65)"/>
+  <line x1="28" y1="88" x2="60" y2="88" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="28" y1="100" x2="58" y2="100" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="28" y1="112" x2="60" y2="112" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Divider -->
+  <line x1="112" y1="68" x2="112" y2="138" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-linecap="round"/>
+
+  <!-- VF text right side -->
+  <text x="120" y="122"
+    font-family="Arial Black, Arial, sans-serif"
+    font-weight="900"
+    font-size="52"
+    fill="white"
+    letter-spacing="-1"
+    filter="url(#softglow)">VF</text>
+</svg>

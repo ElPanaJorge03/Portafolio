@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#5b6dd4"/>
+      <stop offset="100%" style="stop-color:#9b59b6"/>
+    </linearGradient>
+    <linearGradient id="nailGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8a5c2"/>
+      <stop offset="100%" style="stop-color:#e84393"/>
+    </linearGradient>
+    <linearGradient id="shineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0"/>
+    </linearGradient>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="dropshadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.3)"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="200" height="200" rx="42" ry="42" fill="url(#bgGrad)"/>
+  <!-- Shine overlay -->
+  <rect x="0" y="0" width="200" height="200" rx="42" ry="42" fill="url(#shineGrad)"/>
+  <!-- Border -->
+  <rect x="0" y="0" width="200" height="200" rx="42" ry="42"
+    fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+
+  <!-- NAIL ICON centered top -->
+  <!-- Hand base -->
+  <ellipse cx="100" cy="108" rx="34" ry="18" fill="rgba(255,255,255,0.2)"/>
+
+  <!-- Finger 1 -->
+  <rect x="58" y="72" width="16" height="36" rx="8" ry="8" fill="rgba(255,255,255,0.85)" filter="url(#dropshadow)"/>
+  <rect x="59" y="68" width="14" height="16" rx="7" ry="7" fill="url(#nailGrad)" filter="url(#softglow)"/>
+
+  <!-- Finger 2 -->
+  <rect x="78" y="64" width="16" height="44" rx="8" ry="8" fill="rgba(255,255,255,0.85)" filter="url(#dropshadow)"/>
+  <rect x="79" y="60" width="14" height="16" rx="7" ry="7" fill="url(#nailGrad)" filter="url(#softglow)"/>
+
+  <!-- Finger 3 (middle - tallest) -->
+  <rect x="98" y="60" width="16" height="48" rx="8" ry="8" fill="rgba(255,255,255,0.85)" filter="url(#dropshadow)"/>
+  <rect x="99" y="56" width="14" height="16" rx="7" ry="7" fill="url(#nailGrad)" filter="url(#softglow)"/>
+
+  <!-- Finger 4 -->
+  <rect x="118" y="66" width="16" height="42" rx="8" ry="8" fill="rgba(255,255,255,0.85)" filter="url(#dropshadow)"/>
+  <rect x="119" y="62" width="14" height="16" rx="7" ry="7" fill="url(#nailGrad)" filter="url(#softglow)"/>
+
+  <!-- Sparkle top left -->
+  <circle cx="48" cy="52" r="2.5" fill="rgba(255,255,255,0.9)"/>
+  <line x1="48" y1="45" x2="48" y2="59" stroke="rgba(255,255,255,0.6)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="41" y1="52" x2="55" y2="52" stroke="rgba(255,255,255,0.6)" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- Sparkle top right -->
+  <circle cx="152" cy="48" r="2" fill="rgba(255,200,230,0.9)"/>
+  <line x1="152" y1="42" x2="152" y2="54" stroke="rgba(255,200,230,0.6)" stroke-width="1" stroke-linecap="round"/>
+  <line x1="146" y1="48" x2="158" y2="48" stroke="rgba(255,200,230,0.6)" stroke-width="1" stroke-linecap="round"/>
+
+  <!-- SN text bottom -->
+  <text x="100" y="162"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-weight="700"
+    font-size="22"
+    fill="rgba(255,255,255,0.95)"
+    text-anchor="middle"
+    letter-spacing="3"
+    filter="url(#softglow)">SHADY'S</text>
+  <text x="100" y="182"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-weight="400"
+    font-size="14"
+    fill="rgba(255,200,230,0.9)"
+    text-anchor="middle"
+    letter-spacing="6">NAILS</text>
+</svg>
