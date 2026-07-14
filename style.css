@@ -119,16 +119,31 @@ nav {
 }
 
 .nav-links {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: var(--nav-height);
   display: flex;
+  align-items: center;
   gap: 2rem;
+  z-index: 105;
+  /* higher than header */
+  list-style: none;
+}
+
+.nav-links li {
+  list-style: none;
 }
 
 .nav-links a {
   position: relative;
   font-family: var(--font-display);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  /* slightly larger for readability on desktop */
   color: var(--text-primary);
   padding: 0.5rem 0.2rem;
+  text-decoration: none;
 }
 
 .nav-links a:hover {
@@ -609,6 +624,7 @@ footer {
 
   .nav-links {
     position: fixed;
+    top: auto;
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
@@ -623,6 +639,7 @@ footer {
     border: 1px solid rgba(255, 255, 255, 0.1);
     z-index: 1000;
     width: max-content;
+    height: auto;
     max-width: 90vw;
   }
 
