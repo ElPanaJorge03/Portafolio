@@ -1,17 +1,33 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, ChevronDown, Maximize2, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useSystemStatus } from "@/context/StatusContext";
-import { SERVICE_STATIONS } from "@/data/portfolio";
+import { SERVICE_STATIONS, type LocalizedText } from "@/data/portfolio";
 import { ServiceGauge } from "./ServiceGauge";
+
+interface LightboxState {
+  stationName: string;
+  screens: { id: string; src: string; label: LocalizedText }[];
+  index: number;
+}
 
 export function ServiceStations() {
   const { lang, t } = useLanguage();
   const { data, loading, refreshing } = useSystemStatus();
   const [openId, setOpenId] = useState<string>("eryo");
-  const [mobileScreenByStation, setMobileScreenByStation] = useState<Record<string, number>>({});
+  const [screenByStation, setScreenByStation] = useState<Record<string, number>>({});
+  const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightbox(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightbox]);
 
   return (
     <section id="servicios" className="border-b border-[var(--rule)] py-14 sm:py-20">
@@ -110,17 +126,106 @@ export function ServiceStations() {
                   <div
                     id={`panel-${station.id}`}
                     className={`grid grid-cols-1 gap-5 border-t border-[var(--rule)] bg-[var(--ground)] px-4 py-5 sm:px-6 sm:py-6 lg:gap-7 ${
-                      station.mobileScreenshots
-                        ? "lg:grid-cols-[332px_1fr] lg:items-center"
-                        : "lg:grid-cols-[290px_1fr] lg:items-start"
+                      station.desktopScreenshots
+                        ? "lg:grid-cols-[430px_1fr] lg:items-center"
+                        : station.mobileScreenshots
+                          ? "lg:grid-cols-[332px_1fr] lg:items-center"
+                          : "lg:grid-cols-[290px_1fr] lg:items-start"
                     }`}
                   >
                     {/* Visual frame */}
                     <div className="overflow-hidden rounded-[8px] border border-[var(--rule-strong)] bg-[var(--panel)]">
-                      {station.mobileScreenshots && station.mobileScreenshots.length > 0 ? (
+                      {station.desktopScreenshots && station.desktopScreenshots.length > 0 ? (
+                        (() => {
+                          const screens = station.desktopScreenshots;
+                          const activeIdx = screenByStation[station.id] ?? 0;
+                          const activeScreen = screens[activeIdx] ?? screens[0];
+
+                          return (
+                            <div className="flex flex-col bg-[#090B0E]">
+                              <div className="flex items-center justify-between gap-2 border-b border-[var(--rule)] bg-[var(--elevated)] px-2.5 py-2">
+                                <div
+                                  className="gauge-track flex min-w-0 gap-1 overflow-x-auto"
+                                  role="tablist"
+                                  aria-label={t(
+                                    `Vistas de ${station.name[lang]}`,
+                                    `${station.name[lang]} views`
+                                  )}
+                                >
+                                  {screens.map((screen, idx) => {
+                                    const selected = idx === activeIdx;
+                                    return (
+                                      <button
+                                        key={screen.id}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={selected}
+                                        onClick={() =>
+                                          setScreenByStation((prev) => ({
+                                            ...prev,
+                                            [station.id]: idx,
+                                          }))
+                                        }
+                                        className={`font-mono-code tactile shrink-0 cursor-pointer rounded-[5px] px-2 py-1 text-[11px] whitespace-nowrap ${
+                                          selected
+                                            ? "bg-[var(--accent-btn)] font-semibold text-[var(--accent-ink)]"
+                                            : "text-[var(--ink-2)]"
+                                        }`}
+                                      >
+                                        {screen.label[lang]}
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setLightbox({
+                                      stationName: station.name[lang],
+                                      screens,
+                                      index: activeIdx,
+                                    })
+                                  }
+                                  aria-label={t("Ampliar captura", "Expand screenshot")}
+                                  title={t("Ampliar captura", "Expand screenshot")}
+                                  className="font-mono-code tactile hover-border-accent hover-accent inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-[5px] border border-[var(--rule-strong)] bg-[var(--panel)] px-2 py-1 text-[10.5px] text-[var(--ink-2)]"
+                                >
+                                  <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                                  <span className="hidden sm:inline">{t("Ampliar", "Zoom")}</span>
+                                </button>
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setLightbox({
+                                    stationName: station.name[lang],
+                                    screens,
+                                    index: activeIdx,
+                                  })
+                                }
+                                aria-label={t(
+                                  `Ver ${activeScreen.label[lang]} en grande`,
+                                  `View ${activeScreen.label[lang]} full size`
+                                )}
+                                className="block w-full cursor-zoom-in border-0 bg-transparent p-0 text-left"
+                              >
+                                <img
+                                  src={activeScreen.src}
+                                  alt={`${station.name[lang]} — ${activeScreen.label[lang]}`}
+                                  width={1024}
+                                  height={545}
+                                  className="block aspect-[1024/545] w-full object-cover object-top"
+                                />
+                              </button>
+                            </div>
+                          );
+                        })()
+                      ) : station.mobileScreenshots && station.mobileScreenshots.length > 0 ? (
                         (() => {
                           const screens = station.mobileScreenshots;
-                          const activeIdx = mobileScreenByStation[station.id] ?? 0;
+                          const activeIdx = screenByStation[station.id] ?? 0;
                           const activeScreen = screens[activeIdx] ?? screens[0];
 
                           return (
@@ -159,7 +264,7 @@ export function ServiceStations() {
                                         role="tab"
                                         aria-selected={selected}
                                         onClick={() =>
-                                          setMobileScreenByStation((prev) => ({
+                                          setScreenByStation((prev) => ({
                                             ...prev,
                                             [station.id]: idx,
                                           }))
@@ -278,6 +383,65 @@ export function ServiceStations() {
           })}
         </div>
       </div>
+
+      {/* Full-size inspection lightbox for rich dashboards */}
+      {lightbox && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightbox.stationName}
+          onClick={() => setLightbox(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#060607]/90 p-3 backdrop-blur-sm sm:p-6"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex max-h-[92svh] w-full max-w-[1080px] flex-col overflow-hidden rounded-[12px] border border-[var(--rule-strong)] bg-[var(--panel)] shadow-[0_24px_64px_rgba(0,0,0,0.75)]"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[var(--rule)] bg-[var(--elevated)] px-4 py-3">
+              <div className="flex min-w-0 flex-wrap items-center gap-2.5">
+                <strong className="font-mono-code text-[12.5px] text-[var(--ink)]">
+                  {lightbox.stationName}
+                </strong>
+                <div className="flex gap-1 rounded-[6px] border border-[var(--rule)] bg-[var(--ground)] p-0.5">
+                  {lightbox.screens.map((screen, idx) => (
+                    <button
+                      key={screen.id}
+                      type="button"
+                      onClick={() => setLightbox((prev) => (prev ? { ...prev, index: idx } : null))}
+                      className={`font-mono-code tactile cursor-pointer rounded-[4px] px-2.5 py-1 text-[11px] ${
+                        idx === lightbox.index
+                          ? "bg-[var(--accent-btn)] font-semibold text-[var(--accent-ink)]"
+                          : "text-[var(--ink-2)]"
+                      }`}
+                    >
+                      {screen.label[lang]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setLightbox(null)}
+                aria-label={t("Cerrar vista ampliada", "Close expanded view")}
+                className="tactile hover-border-accent hover-accent inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[6px] border border-[var(--rule-strong)] bg-[var(--panel)] text-[var(--ink-2)]"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="overflow-auto bg-[#090B0E] p-2 sm:p-3">
+              <img
+                src={lightbox.screens[lightbox.index]?.src}
+                alt={`${lightbox.stationName} — ${lightbox.screens[lightbox.index]?.label[lang]}`}
+                width={1024}
+                height={545}
+                className="mx-auto block h-auto w-full rounded-[6px]"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

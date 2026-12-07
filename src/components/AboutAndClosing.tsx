@@ -28,8 +28,8 @@ export function AboutAndClosing() {
                   </h2>
                   <p className="font-mono-code mt-1 mb-0 text-[12px] text-[var(--ink-3)]">
                     {t(
-                      "Barranquilla · Ing. de Sistemas (USB, 8.º sem.)",
-                      "Barranquilla · Systems Engineering (USB, 8th sem.)"
+                      "Barranquilla · Ing. de Sistemas (USB, 9.º sem.)",
+                      "Barranquilla · Systems Engineering (USB, 9th sem.)"
                     )}
                   </p>
                 </div>

@@ -38,6 +38,7 @@ export interface ServiceStation {
   url?: string;
   repoUrl?: string;
   screenshot?: string;
+  desktopScreenshots?: { id: string; src: string; label: LocalizedText }[];
   mobileScreenshots?: { id: string; src: string; label: LocalizedText }[];
   screenshotPending?: LocalizedText;
   problem: LocalizedText;
@@ -266,28 +267,41 @@ export const SERVICE_STATIONS: ServiceStation[] = [
   },
   {
     id: "diabetes-ai",
-    name: { es: "Predicción de Riesgo de Diabetes", en: "Type-2 Diabetes Risk Prediction" },
+    name: { es: "Diabetix — Riesgo de Diabetes Tipo 2", en: "Diabetix — Type-2 Diabetes Risk AI" },
     statusKind: "microservices",
     statusLabel: { es: "microservicios", en: "microservices" },
-    age: { es: "IA Explicable", en: "Explainable AI" },
+    age: { es: "AUC 0.831 · SHAP", en: "AUC 0.831 · SHAP" },
     repoUrl: CONTACT.github,
-    screenshotPending: {
-      es: "Capturas reales del sistema clínico listas para cargar en public/projects/",
-      en: "Real clinical system screenshots ready to load in public/projects/",
-    },
+    desktopScreenshots: [
+      {
+        id: "shap",
+        src: "/projects/diabetix-shap.webp",
+        label: { es: "Evaluación SHAP", en: "SHAP Scoring" },
+      },
+      {
+        id: "resumen",
+        src: "/projects/diabetix-resumen.webp",
+        label: { es: "Resumen", en: "Overview" },
+      },
+      {
+        id: "mlflow",
+        src: "/projects/diabetix-mlflow.webp",
+        label: { es: "MLflow", en: "MLflow" },
+      },
+    ],
     problem: {
-      es: "Un modelo predictivo clínico tipo caja negra no sirve para médicos: necesitan ver qué variables impulsan cada evaluación de riesgo.",
-      en: "A black-box clinical model isn't trustworthy for doctors: they need to see which factors drive every risk score.",
+      es: "Un modelo predictivo clínico tipo caja negra no sirve en consulta: los médicos necesitan ver qué factores impulsan el riesgo de cada paciente, sin fuga tautológica de variables de laboratorio.",
+      en: "A black-box clinical model isn't trustworthy in practice: doctors need per-patient risk drivers without target leakage from lab-only markers.",
     },
     built: {
-      es: "Pipeline entrenado sobre NHANES y Diabetes 130-US Hospitals con XGBoost, explicabilidad SHAP por paciente, versionado en MLflow y microservicios FastAPI + Angular.",
-      en: "Pipeline trained on NHANES & 130-US Hospitals using XGBoost, per-patient SHAP explainability, MLflow experiment lineage, and FastAPI + Angular microservices.",
+      es: "Pipeline sobre NHANES 2017–2018 con 8 variables FINDRISC (excluyendo HbA1c/glucosa en ayunas para evitar fuga), XGBoost + explicabilidad SHAP por paciente, versionado en MLflow y 5 microservicios en Docker Compose (Angular, FastAPI Gateway, AI Service, PostgreSQL y MLflow).",
+      en: "NHANES 2017–2018 pipeline on 8 FINDRISC features (excluding lab HbA1c/fasting glucose to prevent leakage), XGBoost + per-patient SHAP explainability, MLflow registry, and 5 Docker Compose microservices (Angular, FastAPI Gateway, AI Service, PostgreSQL, MLflow).",
     },
     result: {
-      es: "Arquitectura de microservicios reproducible con trazabilidad completa de métricas y explicaciones clínicas.",
-      en: "Reproducible microservices architecture with full experiment tracking and transparent clinical explanations.",
+      es: "Modelo v1.4.0 con AUC 0.831, F1 0.742 y 182 ms de latencia media (inferencia + SHAP) con trazabilidad completa de corridas en MLflow.",
+      en: "Production v1.4.0 model scoring 0.831 AUC, 0.742 F1, and 182 ms avg latency (inference + SHAP) with full MLflow experiment lineage.",
     },
-    stack: ["Python", "XGBoost", "SHAP", "MLflow", "FastAPI", "Angular"],
+    stack: ["Python", "XGBoost", "SHAP", "MLflow", "FastAPI", "Angular", "Docker"],
     nominalAngle: 14,
   },
   {
