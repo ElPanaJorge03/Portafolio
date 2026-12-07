@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+:root {
+  --ground: #0E0E0E;
+  --panel: #141416;
+  --elevated: #1C191B;
+  --dial: #090809;
+  --crimson-deep: #390007;
+  --crimson-wine: #6B0F1A;
+  --rule: #262124;
+  --rule-strong: #3A3034;
+  --ink: #F0F4F5;
+  --ink-2: #A9B4BA;
+  --ink-3: #8A959D;
+  --accent: #E11D38;
+  --accent-btn: #CE1731;
+  --accent-hover: #E11D38;
+  --accent-text: #F24E64;
+  --accent-ink: #F0F4F5;
+  --accent-soft: rgba(225, 29, 56, 0.14);
+  --live: #22C55E;
+  --live-soft: rgba(34, 197, 94, 0.14);
+  --offline: #8A959D;
+  --offline-soft: rgba(138, 149, 157, 0.16);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-body), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--ground);
+    color: var(--ink);
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--crimson-deep);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  button,
+  a,
+  [role="button"],
+  summary {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"],
+  summary {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Custom Dark Void + Crimson scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--ground);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--rule-strong);
+    border-radius: 999px;
+    border: 2px solid var(--ground);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Primary Crimson CTA — WCAG AA Maui Mist ink + Emil press feedback */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 8px;
+  background-color: var(--accent-btn);
+  color: var(--accent-ink);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  border: 1px solid var(--accent);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.15rem;
+  border-radius: 8px;
+  background-color: var(--panel);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid var(--rule-strong);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 140ms var(--ease-out),
+    border-color 150ms ease,
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.btn-secondary:active {
+  transform: scale(0.97);
+}
+
+.tactile {
+  transition:
+    transform 140ms var(--ease-out),
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.tactile:active {
+  transform: scale(0.97);
+}
+
+/* Hover strictly gated for fine pointers so touch never gets sticky hover */
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-text);
+  }
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+    background-color: var(--crimson-deep);
+  }
+  .hover-accent:hover {
+    color: var(--accent-text);
+  }
+  .hover-border-accent:hover {
+    border-color: var(--accent);
+  }
+  .hover-surface:hover {
+    background-color: var(--elevated);
+  }
+}
+
+/* Native snap-scroll gauge track on mobile */
+.gauge-track {
+  scrollbar-width: none;
+}
+.gauge-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Live & semantic status LEDs */
+.led-live {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--live);
+  box-shadow: 0 0 0 3px var(--live-soft);
+  flex-shrink: 0;
+}
+
+.led-crimson {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  flex-shrink: 0;
+}
+
+.led-offline {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--offline);
+  box-shadow: 0 0 0 3px var(--offline-soft);
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-primary,
+  .btn-secondary,
+  .tactile {
+    transition: opacity 150ms ease, background-color 150ms ease, border-color 150ms ease, color 150ms ease !important;
+  }
+  .btn-primary:active,
+  .btn-secondary:active,
+  .tactile:active {
+    transform: none !important;
+  }
+}

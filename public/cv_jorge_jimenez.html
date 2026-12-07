@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>CV - Jorge Jiménez</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.36in 0.5in;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ink: #0E0E0E;
+      --accent: #6B0F1A;
+      --accent-dark: #390007;
+      --muted: #4B525E;
+      --rule: #D6DAE0;
+    }
+
+    body {
+      font-family: "Segoe UI", "Inter", Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #FFFFFF;
+      font-size: 8.85pt;
+      line-height: 1.32;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Header */
+    .header {
+      border-bottom: 2px solid var(--accent-dark);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    .name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20pt;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--ink);
+      line-height: 1.05;
+    }
+
+    .headline {
+      font-size: 9.7pt;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 2px;
+      margin-bottom: 4px;
+    }
+
+    .contact {
+      font-size: 8.2pt;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .contact .sep {
+      color: #B0B6C0;
+    }
+
+    .contact a {
+      color: var(--ink);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 7.5px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 2px;
+      margin-bottom: 4.5px;
+    }
+
+    .summary {
+      font-size: 8.75pt;
+      color: #20242B;
+      text-align: justify;
+    }
+
+    /* Entries */
+    .entry {
+      margin-bottom: 5.5px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .entry-title {
+      font-size: 9.4pt;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .entry-title .org {
+      font-weight: 600;
+      color: #2C313A;
+    }
+
+    .entry-meta {
+      font-size: 8.3pt;
+      font-style: italic;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .entry-meta a {
+      color: var(--accent);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    ul.bullets {
+      margin-top: 2.5px;
+      padding-left: 15px;
+    }
+
+    ul.bullets li {
+      margin-bottom: 2px;
+      color: #1F232A;
+    }
+
+    ul.bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Skills */
+    .skills-list {
+      display: grid;
+      gap: 2.5px;
+      font-size: 8.8pt;
+    }
+
+    .skill-row strong {
+      color: var(--ink);
+    }
+
+    /* Education & Certs */
+    .edu-sub {
+      font-size: 8.8pt;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .certs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 16px;
+      row-gap: 2px;
+      padding-left: 15px;
+      font-size: 8.7pt;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="name">JORGE JIMÉNEZ</div>
+    <div class="headline">Desarrollador Full Stack &amp; Sistemas · Estudiante de Ingeniería de Sistemas (8.º semestre)</div>
+    <div class="contact">
+      <span>Barranquilla, Colombia</span>
+      <span class="sep">|</span>
+      <span>300 272 8535</span>
+      <span class="sep">|</span>
+      <a href="mailto:Jorgejimmartinez333@gmail.com">Jorgejimmartinez333@gmail.com</a>
+      <span class="sep">|</span>
+      <a href="https://linkedin.com/in/jorgejim333">linkedin.com/in/jorgejim333</a>
+      <span class="sep">|</span>
+      <a href="https://github.com/ElPanaJorge03">github.com/ElPanaJorge03</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Perfil Profesional</h2>
+    <p class="summary">
+      Estudiante de Ingeniería de Sistemas (8.º semestre) con experiencia construyendo y operando aplicaciones full-stack y plataformas SaaS en producción (React, Next.js, Angular, FastAPI, Django y PostgreSQL), integrando modelos de inteligencia artificial y gestionando infraestructura, redes y soporte técnico. Enfocado en entregar soluciones confiables de principio a fin, con trazabilidad, documentación técnica y seguimiento riguroso hasta el cierre.
+    </p>
+  </section>
+
+  <section>
+    <h2>Experiencia</h2>
+
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">Técnico de Redes de Seguridad <span class="org">— Global Solutions IT SAS</span></div>
+        <div class="entry-meta">may. 2026 — Actualidad</div>
+      </div>
+      <ul class="bullets">
+        <li>Gestión y resolución de incidencias en <span class="highlight">Trionix</span>: diagnóstico, corrección, documentación y seguimiento hasta el cierre.</li>
+        <li>Administración del rol <span class="highlight">DHCP en Windows Server</span> para asignación de direccionamiento IP en laboratorios y salas, con monitoreo continuo mediante consola y análisis de logs.</li>
+        <li>Instalación, configuración, etiquetado y documentación técnica de infraestructura de comunicaciones (cámaras, APs, fibra óptica y cableado).</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">Fundador y Desarrollador Full Stack <span class="org">— JIMBAR (SaaS para barberías)</span></div>
+        <div class="entry-meta">may. 2025 — Actualidad · <a href="https://jimbar.vercel.app">jimbar.vercel.app</a></div>
+      </div>
+      <ul class="bullets">
+        <li>Arquitectura, desarrollo y operación de plataforma multi-tenant en producción (React, Django, PostgreSQL, Railway) con <span class="highlight">9 clientes de pago</span> y <span class="highlight">más de 1.000 reservas al mes</span>.</li>
+        <li>Implementación de cobro de suscripciones con <span class="highlight">Wompi</span>, aislamiento de datos entre clientes, validación de firmas HMAC en webhooks y rate limiting.</li>
+        <li>Atención directa a clientes y resolución de incidencias mediante un módulo propio de tickets con gestión de estados y prioridades.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Proyectos Destacados y Freelance</h2>
+
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">Sistema de Predicción de Riesgo de Diabetes</div>
+        <div class="entry-meta">Python · XGBoost · SHAP · FastAPI · Angular · MLflow</div>
+      </div>
+      <ul class="bullets">
+        <li>Modelo de predicción clínica de diabetes tipo 2 entrenado con datasets NHANES y Diabetes 130-US Hospitals, desplegado en microservicios con módulo de explicabilidad (<span class="highlight">SHAP</span>) y trazabilidad en <span class="highlight">MLflow</span>.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">E-Commerce Freelance en Producción <span class="org">— ERYO, ArianiTejidos y Perla Joyería</span></div>
+        <div class="entry-meta">Next.js · FastAPI · PostgreSQL</div>
+      </div>
+      <ul class="bullets">
+        <li>Desarrollo y soporte continuo de tres tiendas en producción con catálogo, carrito, pago contraentrega y cotizaciones personalizadas: <span class="highlight">ERYO</span> (eryo.vercel.app, ≈1 año), <span class="highlight">ArianiTejidos</span> (ariani.vercel.app, ≈4 meses) y <span class="highlight">Perla Joyería</span> (perlajoyeria.vercel.app, ≈1 mes).</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">VaneFi — Gestión Financiera Personal</div>
+        <div class="entry-meta">React · FastAPI · PostgreSQL</div>
+      </div>
+      <ul class="bullets">
+        <li>Webapp multiusuario para registro de ingresos y gastos, ahorro con retención configurable, alertas automáticas al superar el 80% del ingreso mensual y pronóstico de gastos basado en historial.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <div class="entry-title">Shady's Nails &amp; Reconocimiento de Señales de Tránsito</div>
+        <div class="entry-meta">Angular · FastAPI · TensorFlow · OpenCV</div>
+      </div>
+      <ul class="bullets">
+        <li>Plataforma de reservas, notificaciones y panel de empleadas para salón de belleza (shadysnails.netlify.app); sistema de visión por computadora para detección de señales en tiempo real con redes neuronales convolucionales.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Habilidades Técnicas</h2>
+    <div class="skills-list">
+      <div class="skill-row"><strong>Lenguajes:</strong> Python, TypeScript, JavaScript, Java, SQL, Kotlin</div>
+      <div class="skill-row"><strong>Desarrollo Web &amp; Bases de Datos:</strong> React, Next.js, Angular, FastAPI, Django, PostgreSQL, MySQL, MongoDB, Firebase</div>
+      <div class="skill-row"><strong>IA &amp; Machine Learning:</strong> XGBoost, SHAP, TensorFlow, OpenCV, MLflow</div>
+      <div class="skill-row"><strong>Infraestructura, Redes &amp; DevOps:</strong> Windows Server (DHCP), Trionix, redes e IP (APs, fibra, cableado), monitoreo, Git, GitHub, Docker, Railway</div>
+      <div class="skill-row"><strong>Arquitectura &amp; Metodologías:</strong> Microservicios, Multi-tenant SaaS, MVC, POO, Scrum, Documentación Técnica</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Formación Académica</h2>
+    <div class="entry-header">
+      <div class="entry-title">Ingeniería de Sistemas</div>
+      <div class="entry-meta">2022 — Actualidad</div>
+    </div>
+    <div class="edu-sub">Universidad Simón Bolívar — Barranquilla · Grado estimado: 2.º semestre de 2027</div>
+  </section>
+
+  <section>
+    <h2>Certificaciones</h2>
+    <ul class="certs-grid">
+      <li>Python para Análisis de Datos e IA — Coursera</li>
+      <li>Bases de Datos SQL — Platzi</li>
+      <li>Introducción a Java SE — Platzi</li>
+      <li>Programación Orientada a Objetos (POO) — Platzi</li>
+    </ul>
+  </section>
+</body>
+</html>
