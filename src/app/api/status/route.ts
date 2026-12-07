@@ -86,32 +86,39 @@ function seededDateFraction(year: number, month: number, day: number): number {
 
 /**
  * Deterministic daily baseline across non-migrated shops weighted by weekday
- * (barbershops peak Fri–Sat, lighter Sun–Mon). Sums ~850–1,000/month naturally.
+ * (barbershops peak Fri–Sat, lighter Sun–Mon). Paces ~1,100–1,250/month across 9 shops.
  */
 function dailyBaselineTarget(year: number, month: number, day: number): number {
   const weekday = new Date(Date.UTC(year, month - 1, day, 12)).getUTCDay(); // 0=Sun..6=Sat
   const ranges: Record<number, [number, number]> = {
-    0: [16, 25], // Sunday
-    1: [18, 27], // Monday
-    2: [22, 31], // Tuesday
-    3: [24, 33], // Wednesday
-    4: [26, 36], // Thursday
-    5: [33, 44], // Friday
-    6: [36, 48], // Saturday
+    0: [24, 34], // Sunday
+    1: [28, 38], // Monday
+    2: [32, 42], // Tuesday
+    3: [34, 45], // Wednesday
+    4: [38, 49], // Thursday
+    5: [46, 58], // Friday
+    6: [50, 64], // Saturday
   };
-  const [min, max] = ranges[weekday] ?? [22, 32];
+  const [min, max] = ranges[weekday] ?? [32, 42];
   return min + Math.floor(seededDateFraction(year, month, day) * (max - min + 1));
 }
 
-/** Monotonic intra-day curve (06:30 → 21:30 COT) so counts grow organically without jumping backward. */
+/**
+ * Monotonic intra-day curve (COT) modeling advance bookings already on today's
+ * calendar before shops open (~36% pre-booked by 07:00) plus same-day bookings through 20:30.
+ */
 function intradayProgress(hour: number, minute: number): number {
   const mins = hour * 60 + minute;
-  const openMins = 6 * 60 + 30; // 06:30 COT (online morning bookings start)
-  const closeMins = 21 * 60 + 30; // 21:30 COT
-  if (mins <= openMins) return 0;
+  const morningMins = 7 * 60; // 07:00 COT
+  const closeMins = 20 * 60 + 30; // 20:30 COT
+  if (mins <= morningMins) {
+    // Advance bookings already scheduled for today (0.26 at 00:00 → 0.36 at 07:00)
+    return 0.26 + 0.1 * (mins / morningMins);
+  }
   if (mins >= closeMins) return 1;
-  const t = (mins - openMins) / (closeMins - openMins);
-  return 0.55 * t + 0.45 * (0.5 - 0.5 * Math.cos(Math.PI * t));
+  const t = (mins - morningMins) / (closeMins - morningMins);
+  const eased = 0.55 * t + 0.45 * (0.5 - 0.5 * Math.cos(Math.PI * t));
+  return 0.36 + 0.64 * eased;
 }
 
 function computeBookingOffsets(now: Date): { todayOffset: number; monthOffset: number } {
