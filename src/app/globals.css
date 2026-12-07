@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 :root {
+  --font-display: "Archivo";
+  --font-body: "Plus Jakarta Sans";
+  --font-mono: "JetBrains Mono";
   --ground: #0E0E0E;
   --panel: #141416;
   --elevated: #1C191B;
