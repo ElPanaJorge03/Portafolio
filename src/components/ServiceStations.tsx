@@ -11,6 +11,7 @@ export function ServiceStations() {
   const { lang, t } = useLanguage();
   const { data, loading, refreshing } = useSystemStatus();
   const [openId, setOpenId] = useState<string>("eryo");
+  const [mobileScreenByStation, setMobileScreenByStation] = useState<Record<string, number>>({});
 
   return (
     <section id="servicios" className="border-b border-[var(--rule)] py-14 sm:py-20">
@@ -89,7 +90,7 @@ export function ServiceStations() {
 
                   {/* Stack summary (desktop) */}
                   <span className="font-mono-code hidden truncate text-[12px] text-[var(--ink-3)] sm:block">
-                    {station.stack.slice(0, 4).join(" · ")}
+                    {station.stack.slice(0, 3).join(" · ")}
                   </span>
 
                   {/* Age / latency (desktop) */}
@@ -108,11 +109,88 @@ export function ServiceStations() {
                 {isOpen && (
                   <div
                     id={`panel-${station.id}`}
-                    className="grid grid-cols-1 gap-5 border-t border-[var(--rule)] bg-[var(--ground)] px-4 py-5 sm:px-6 sm:py-6 lg:grid-cols-[290px_1fr] lg:items-start lg:gap-7"
+                    className={`grid grid-cols-1 gap-5 border-t border-[var(--rule)] bg-[var(--ground)] px-4 py-5 sm:px-6 sm:py-6 lg:gap-7 ${
+                      station.mobileScreenshots
+                        ? "lg:grid-cols-[332px_1fr] lg:items-center"
+                        : "lg:grid-cols-[290px_1fr] lg:items-start"
+                    }`}
                   >
                     {/* Visual frame */}
                     <div className="overflow-hidden rounded-[8px] border border-[var(--rule-strong)] bg-[var(--panel)]">
-                      {station.screenshot ? (
+                      {station.mobileScreenshots && station.mobileScreenshots.length > 0 ? (
+                        (() => {
+                          const screens = station.mobileScreenshots;
+                          const activeIdx = mobileScreenByStation[station.id] ?? 0;
+                          const activeScreen = screens[activeIdx] ?? screens[0];
+
+                          return (
+                            <div className="flex items-center justify-center gap-2.5 bg-[#090A0D] p-3 sm:gap-3.5 sm:p-3.5">
+                              {/* Uncropped native Android frame */}
+                              <div className="w-[148px] shrink-0 overflow-hidden rounded-[18px] border border-[var(--rule-strong)] bg-[#040608] p-1 shadow-[0_12px_30px_rgba(0,0,0,0.6)] sm:w-[168px]">
+                                <img
+                                  src={activeScreen.src}
+                                  alt={`${station.name[lang]} — ${activeScreen.label[lang]}`}
+                                  width={472}
+                                  height={1024}
+                                  className="block h-auto w-full rounded-[14px]"
+                                />
+                              </div>
+
+                              {/* Screen switcher rail */}
+                              <div className="flex min-w-0 flex-1 flex-col gap-2">
+                                <span className="font-mono-code text-[10px] tracking-[0.04em] whitespace-nowrap text-[var(--ink-3)] uppercase sm:text-[10.5px]">
+                                  {t("Pantallas", "Screens")} · 0{activeIdx + 1}/0{screens.length}
+                                </span>
+
+                                <div
+                                  className="flex flex-col gap-1.5"
+                                  role="tablist"
+                                  aria-label={t(
+                                    `Pantallas de ${station.name[lang]}`,
+                                    `${station.name[lang]} screens`
+                                  )}
+                                >
+                                  {screens.map((screen, idx) => {
+                                    const selected = idx === activeIdx;
+                                    return (
+                                      <button
+                                        key={screen.id}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={selected}
+                                        onClick={() =>
+                                          setMobileScreenByStation((prev) => ({
+                                            ...prev,
+                                            [station.id]: idx,
+                                          }))
+                                        }
+                                        className={`font-mono-code tactile flex cursor-pointer items-center justify-between gap-1.5 rounded-[6px] border px-2 py-2 text-left text-[11px] sm:gap-2 sm:px-2.5 sm:text-[11.5px] ${
+                                          selected
+                                            ? "border-[var(--accent)] bg-[var(--crimson-deep)] font-semibold text-[var(--ink)]"
+                                            : "hover-border-accent border-[var(--rule)] bg-[var(--panel)] text-[var(--ink-2)]"
+                                        }`}
+                                      >
+                                        <span className="whitespace-nowrap">
+                                          {screen.label[lang]}
+                                        </span>
+                                        <span
+                                          className={`text-[10px] ${
+                                            selected
+                                              ? "text-[var(--accent-text)]"
+                                              : "text-[var(--ink-3)]"
+                                          }`}
+                                        >
+                                          0{idx + 1}
+                                        </span>
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })()
+                      ) : station.screenshot ? (
                         <img
                           src={station.screenshot}
                           alt={station.name[lang]}

@@ -38,6 +38,7 @@ export interface ServiceStation {
   url?: string;
   repoUrl?: string;
   screenshot?: string;
+  mobileScreenshots?: { id: string; src: string; label: LocalizedText }[];
   screenshotPending?: LocalizedText;
   problem: LocalizedText;
   built: LocalizedText;
@@ -296,23 +297,41 @@ export const SERVICE_STATIONS: ServiceStation[] = [
     statusLabel: { es: "uso diario", en: "daily use" },
     age: { es: "Android Nativo", en: "Native Android" },
     repoUrl: CONTACT.github,
-    screenshotPending: {
-      es: "App nativa activa que uso a diario · capturas frescas por cargar",
-      en: "Active native app I use daily · fresh screenshots to be added",
-    },
+    mobileScreenshots: [
+      {
+        id: "peliculas",
+        src: "/projects/jimmovie-peliculas.webp",
+        label: { es: "Películas", en: "Movies" },
+      },
+      {
+        id: "series",
+        src: "/projects/jimmovie-series.webp",
+        label: { es: "Series", en: "Series" },
+      },
+      {
+        id: "tmdb",
+        src: "/projects/jimmovie-tmdb.webp",
+        label: { es: "TMDB", en: "TMDB" },
+      },
+      {
+        id: "detalle",
+        src: "/projects/jimmovie-detalle.webp",
+        label: { es: "Detalle", en: "Detail" },
+      },
+    ],
     problem: {
-      es: "Construir y mantener una experiencia móvil nativa fluida fuera del ecosistema web, probada en uso real todos los días.",
-      en: "Build and maintain a smooth native mobile experience outside the web stack, battle-tested every day.",
+      es: "Quería un tracker propio de películas y series sin anuncios ni cuentas externas: buscar rápido en TMDB, guardar pendientes o vistas y calificar desde el teléfono.",
+      en: "Wanted a personal movie and series tracker with no ads or third-party accounts: fast TMDB lookup, watchlist/watched tracking, and ratings straight on my phone.",
     },
     built: {
-      es: "Aplicación Android nativa desarrollada en Kotlin y Jetpack Compose con arquitectura reactiva limpia.",
-      en: "Native Android application engineered in Kotlin and Jetpack Compose with clean reactive architecture.",
+      es: "App Android nativa en Kotlin y Jetpack Compose con integración a la API de TMDB, listas de películas y series, filtros por estado, calificaciones (1.0–10.0) y edición de fichas.",
+      en: "Native Android app engineered in Kotlin and Jetpack Compose with TMDB API search, movies & series lists, status filters, 1.0–10.0 ratings, and full item editing.",
     },
     result: {
-      es: "Proyecto vivo que sigo usando hoy mismo en mi teléfono — prueba práctica de versatilidad técnica.",
-      en: "Living app I still use on my own phone every day — practical proof of multi-platform depth.",
+      es: "App personal en uso real todos los días en mi teléfono — modo oscuro fluido y prueba práctica de ingeniería móvil fuera del ecosistema web.",
+      en: "Personal app I use daily on my own phone — smooth dark-mode native UX and hands-on mobile engineering beyond the web stack.",
     },
-    stack: ["Kotlin", "Jetpack Compose", "Android"],
+    stack: ["Kotlin", "Jetpack Compose", "TMDB API", "Android"],
     nominalAngle: 18,
   },
 ];
