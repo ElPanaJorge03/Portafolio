@@ -38,8 +38,8 @@ export function AboutAndClosing() {
               <div className="space-y-3 text-[15px] leading-[1.6] text-[var(--ink-2)]">
                 <p className="m-0">
                   {t(
-                    "Freelancer, técnico de redes e infraestructura y fundador de JimBar. Armo productos completos solo porque me gusta resolver problemas reales — y da la casualidad de que también sé venderlos y operarlos.",
-                    "Freelancer, networking & infrastructure technician, and founder of JimBar. I build complete products solo because I enjoy solving real problems — and shipping them to paying users."
+                    "Desarrollador Full-Stack, freelancer y fundador de JimBar. Armo productos completos solo porque me gusta resolver problemas reales — y da la casualidad de que también sé venderlos y operarlos en producción.",
+                    "Full-Stack developer, freelancer, and founder of JimBar. I build complete products solo because I enjoy solving real problems — and shipping them to paying users in production."
                   )}
                 </p>
                 <p className="m-0 text-[14px] text-[var(--ink-3)]">

@@ -13,7 +13,7 @@ import { StatusProvider } from "@/context/StatusContext";
 import "./globals.css";
 
 const DESCRIPTION =
-  "Jorge Jiménez (jorge.sys) — Construyo sistemas completos, de la red al backend. Fundador de JimBar (SaaS multi-tenant con 9 clientes de pago y +1.000 reservas/mes), tiendas en producción, redes e infraestructura, Kotlin y ML.";
+  "Jorge Jiménez (jorge.sys) — Construyo sistemas completos, del código a producción. Fundador de JimBar (SaaS multi-tenant en producción con cobros reales), tiendas online, APIs, Kotlin e IA aplicada.";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ??
@@ -25,7 +25,7 @@ const SITE_URL =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "jorge.sys — Jorge Jiménez | Full-Stack, SaaS & Infraestructura",
+  title: "jorge.sys — Jorge Jiménez | Full-Stack, SaaS & Backend",
   description: DESCRIPTION,
   authors: [{ name: "Jorge Jiménez" }],
   keywords: [
@@ -34,12 +34,13 @@ export const metadata: Metadata = {
     "Full Stack Developer",
     "SaaS Multi-tenant",
     "JimBar",
-    "Infraestructura",
-    "Redes",
+    "Backend",
+    "PostgreSQL",
     "Next.js",
     "Django",
     "FastAPI",
     "Kotlin",
+    "IA Aplicada",
     "Barranquilla",
     "Colombia",
   ],
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: "en_US",
-    title: "jorge.sys — Jorge Jiménez | Sistemas completos, de la red al backend",
+    title: "jorge.sys — Jorge Jiménez | Sistemas completos, del código a producción",
     description: DESCRIPTION,
     images: [{ url: "/jorge-photo.jpg", width: 800, height: 1066, alt: "Jorge Jiménez" }],
   },

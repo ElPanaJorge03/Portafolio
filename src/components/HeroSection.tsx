@@ -112,15 +112,15 @@ export function HeroSection() {
               <h1 className="font-display m-0 max-w-[15ch] text-[2.2rem] leading-[1.03] font-bold tracking-[-0.03em] text-[var(--ink)] sm:text-[3.2rem] lg:text-[3.75rem]">
                 {t("Construyo sistemas completos, ", "I build complete systems, ")}
                 <span className="text-[var(--accent)]">
-                  {t("de la red al backend", "from network to backend")}
+                  {t("del código a producción", "from code to production")}
                 </span>
                 .
               </h1>
 
               <p className="mt-4 max-w-[50ch] text-[15.5px] leading-[1.6] text-[var(--ink-2)] sm:text-[16.5px]">
                 {t(
-                  "Hoy cableo y monitoreo una red, mañana diseño un backend multi-tenant y pasado publico una app móvil. Software real corriendo con clientes que pagan mes a mes.",
-                  "Today I wire and monitor a network, tomorrow I architect a multi-tenant backend, and the day after I ship a mobile app. Real software running with paying customers."
+                  "Diseño arquitecturas multi-tenant, construyo tiendas y APIs con cobros reales, y desarrollo apps móviles e IA aplicada. Software real corriendo con clientes que pagan mes a mes.",
+                  "I architect multi-tenant platforms, ship storefronts and APIs with real billing, and build native mobile apps and applied AI. Production software running with paying customers."
                 )}
               </p>
             </div>
@@ -152,18 +152,15 @@ export function HeroSection() {
                   Full-Stack &amp; SaaS
                 </strong>
                 <span className="mt-1 block text-[12px] leading-[1.45] text-[var(--ink-3)]">
-                  React, Next.js, Django, FastAPI, PostgreSQL
+                  Next.js, React, Angular, TypeScript, Wompi
                 </span>
               </div>
               <div className="border-r border-[var(--rule)] px-4 py-3.5">
                 <strong className="block text-[13px] font-semibold text-[var(--ink)]">
-                  {t("Redes & Operación", "Networks & Ops")}
+                  {t("Backend, APIs & Cloud", "Backend, APIs & Cloud")}
                 </strong>
                 <span className="mt-1 block text-[12px] leading-[1.45] text-[var(--ink-3)]">
-                  {t(
-                    "Cableado, servidores, monitoreo de incidencias",
-                    "Cabling, servers, incident monitoring"
-                  )}
+                  Django, FastAPI, PostgreSQL, Docker, Railway
                 </span>
               </div>
               <div className="px-4 py-3.5">
